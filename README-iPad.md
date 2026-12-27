@@ -3,11 +3,43 @@
 > 和安卓版配套的「复习端」：**看考点卡片、搜索、考前速览、自测背诵**，并通过整库备份 JSON 与安卓版双向同步数据。
 > 不录音、不录屏、不调用大模型；内录 / 外录 / AI 分析与生成卡片都在安卓手机版（v0.26+）完成。
 
-> ⚠️ 这份工程是在 Windows 上写好的源码，**还没有在 Mac / Xcode 上编译过**（Windows 无法编译 iOS）。第一次在 Mac 上打开如果报任何编译错误，把红色报错整段发给我即可修。
+> ✅ **已在云端 macOS（GitHub Actions · Xcode 16.4 · Release / arm64）编译通过**，产出未签名 `NoGGNote-iPad-unsigned.ipa`（约 283KB）。没有 Mac 也能把它装到 iPad：见「路线 A」。有 Mac 走「路线 B」。
 
 ---
 
-## 一、在 Mac 上编译安装（不需要上架 App Store）
+## 一、装到 iPad（两条路线，都不需要上架 App Store）
+
+### 路线 A：不用 Mac —— GitHub Actions 云端编译 + Windows 用 Sideloadly 装到 iPad（已实测跑通）
+
+仓库：**https://github.com/Carpoooo/NoGGNote-iPad** （公开仓库，源码 + `.github/workflows/ios-build.yml`）
+
+云端编译做了什么：推代码 → GitHub 免费提供的 macOS 构建机（Xcode 16.4）→
+`xcodebuild -scheme NoGGNote -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO` →
+把 `Payload/NoGGNote.app` 打成 `NoGGNote-unsigned.ipa` → 上传 Artifacts。全程约 1 分钟。
+工作流固定用 `macos-15-intel`：macOS arm64 免费池经常排队十几分钟甚至分配不到，Intel 标准机秒分配，同样带 Xcode、同样免费。
+
+**触发编译 / 取 ipa**
+1. 打开仓库 **Actions → iOS Build → Run workflow → Run workflow**（或改任意 `NoGGNote/*.swift` 后 push 自动跑）。
+2. 等约 1 分钟变成绿勾，页面底部 **Artifacts** 下载 `NoGGNote-unsigned-ipa`，解压得 `NoGGNote-unsigned.ipa`。
+3. 这一步产物**未签名**，不能直接装，接下来用你自己的 Apple ID 在 Windows 上重签。
+
+**Windows 上装到 iPad（Sideloadly）**
+1. 装 **Sideloadly**：https://sideloadly.io/ 。需要 Apple 的 USB 驱动：装 Microsoft Store 的「**Apple 设备**」或 iTunes 即可。
+2. iPad 用数据线连电脑：
+   - iPad 上 **设置 → 隐私与安全性 → 开发者模式 → 打开 → 重启**（iPadOS 16 起必须，一次即可）；
+   - 解锁时弹「信任此电脑」点信任。
+3. 打开 Sideloadly：**IPA** 选 `NoGGNote-iPad-unsigned.ipa`；**Apple ID** 填你的 Apple ID；点 **Start**，按提示输密码（只在本地签名，不上传）。
+4. 装完在 iPad：**设置 → 通用 → VPN与设备管理 → 开发者 App → 信任你的 Apple ID**。
+5. 回桌面打开「不寄笔记」→ 首页「导入备份」选安卓导出的 JSON（见下文第二节）。
+
+**免费 Apple ID 的限制**
+- 签名 **7 天到期**：到期后 App 点开闪退（数据不丢），连电脑用 Sideloadly 重新装一次同一个 ipa 即可，不用重新编译。
+- 同一 Apple ID 最多同时签 3 个自签 App。
+- 付费开发者账号（$99/年）：有效期 1 年；还可做成 TestFlight 给朋友装（90 天一审期），同样不用上架。
+
+> 如果 Sideloadly 报「Anisette / 登录失败」：换 Hosted Anisette 或在 Sideloadly 设置里点 Anisette 重试；也可能是 Apple 改了登录协议，更新 Sideloadly 到最新版即可。
+
+### 路线 B：有 Mac，本机 Xcode 编译安装（不需要上架 App Store）
 
 ### 需要准备
 - 一台 Mac（macOS 13+ 即可，Mac mini / MacBook 都行），装好 **Xcode 15 或更新版本**（App Store 免费下载）。
