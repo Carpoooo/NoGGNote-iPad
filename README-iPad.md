@@ -116,7 +116,8 @@ NoGGNote-iPad/
 │   ├── CourseView.swift      课程页（统计、入口、导出本课资料）
 │   ├── CardsView.swift       考点清单（搜索/筛选/排序/速览/已过勾选）
 │   ├── QuizView.swift        自测背诵（设置/答题/结算）
-│   └── Info.plist            应用名「不寄笔记」、版本 0.26、文件共享（Files 可见）
+│   ├── Assets.xcassets       应用图标 AppIcon（小肥鱼举着「不寄笔记」牌子）
+│   └── Info.plist            应用名「不寄笔记」、版本 0.27、文件共享（Files 可见）
 └── README-iPad.md            本文件
 ```
 

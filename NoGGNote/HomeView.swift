@@ -257,7 +257,7 @@ struct HelpSheet: View {
                     )
                     section(
                         "关于",
-                        "不寄笔记 NoGGNote · iPad 复习端 v0.26\n制作者：卡珀CARPO，由小肥鱼DeepSeek-V4.1 辅助制作。\n仅供个人学习使用，课程材料版权归原方。"
+                        "不寄笔记 NoGGNote · iPad 复习端 v0.27\n制作者：卡珀CARPO，由小肥鱼DeepSeek-V4.1 辅助制作。\n仅供个人学习使用，课程材料版权归原方。"
                     )
                 }
                 .padding(18)
