@@ -27,7 +27,7 @@ jobs:
           set -o pipefail
           xcodebuild \
             -project NoGGNote.xcodeproj \
-            -target NoGGNote \
+            -scheme NoGGNote \
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
