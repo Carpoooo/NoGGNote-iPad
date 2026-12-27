@@ -15,7 +15,7 @@
 		ABCD00000000000000000106 /* CourseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCD00000000000000000006 /* CourseView.swift */; };
 		ABCD00000000000000000107 /* CardsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCD00000000000000000007 /* CardsView.swift */; };
 		ABCD00000000000000000108 /* QuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCD00000000000000000008 /* QuizView.swift */; };
-		ABCD00000000000000000201 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ABCD00000000000000000101 /* Assets.xcassets */; };
+		A1B2C3D4E5F60718293A4B01 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B02 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -28,7 +28,7 @@
 		ABCD00000000000000000007 /* CardsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardsView.swift; sourceTree = "<group>"; };
 		ABCD00000000000000000008 /* QuizView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizView.swift; sourceTree = "<group>"; };
 		ABCD00000000000000000009 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		ABCD00000000000000000101 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B02 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		ABCD00000000000000000010 /* NoGGNote.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NoGGNote.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -63,7 +63,7 @@
 				ABCD00000000000000000007 /* CardsView.swift */,
 				ABCD00000000000000000008 /* QuizView.swift */,
 				ABCD00000000000000000009 /* Info.plist */,
-				ABCD00000000000000000101 /* Assets.xcassets */,
+				A1B2C3D4E5F60718293A4B02 /* Assets.xcassets */,
 			);
 			path = NoGGNote;
 			sourceTree = "<group>";
@@ -135,7 +135,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				ABCD00000000000000000201 /* Assets.xcassets in Resources */,
+				A1B2C3D4E5F60718293A4B01 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
